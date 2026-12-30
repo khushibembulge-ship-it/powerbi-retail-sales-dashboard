@@ -1,0 +1,17 @@
+Total Sales = SUM('Cleaned_Sales (2)'[Total_Sales_INR])
+
+Total Profit = SUM('Cleaned_Sales (2)'[Profit_INR])
+
+Total Orders = DISTINCTCOUNT('Cleaned_Sales (2)'[Order_ID])
+
+MoM Sales Growth % = 
+VAR CurrentMonth = MAX('Cleaned_Sales (2)'[Month_Number])
+VAR CurrentSales = SUM('Cleaned_Sales (2)'[Total_Sales_INR])
+VAR PrevSales = 
+    CALCULATE(
+        SUM('Cleaned_Sales (2)'[Total_Sales_INR]),
+        ALL('Cleaned_Sales (2)'[Month_Name], 'Cleaned_Sales (2)'[Month_Number]),
+        'Cleaned_Sales (2)'[Month_Number] = CurrentMonth - 1
+    )
+RETURN
+    IF(NOT ISBLANK(PrevSales) && PrevSales > 0, DIVIDE(CurrentSales - PrevSales, PrevSales))
