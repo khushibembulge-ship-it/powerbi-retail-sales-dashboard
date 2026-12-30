@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retail Sales Dashboard (Power BI Preview)</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Retail Sales Dashboard — Q1 2026</h1>
+    <p>Interactive web preview mirroring the Power BI report (<code>retail_sales_dashboard.pbix</code>)</p>
+  </header>
+
+  <section class="filters">
+    <label>Region:
+      <select id="regionFilter">
+        <option value="All">All Regions</option>
+        <option value="East">East</option>
+        <option value="North">North</option>
+        <option value="South">South</option>
+        <option value="West">West</option>
+      </select>
+    </label>
+    <label>Month:
+      <select id="monthFilter">
+        <option value="All">All Months</option>
+        <option value="January">January</option>
+        <option value="February">February</option>
+        <option value="March">March</option>
+      </select>
+    </label>
+  </section>
+
+  <section class="kpis">
+    <div class="card"><span>Total Sales</span><strong id="kpiSales">₹0</strong></div>
+    <div class="card"><span>Total Profit</span><strong id="kpiProfit">₹0</strong></div>
+    <div class="card"><span>Total Orders</span><strong id="kpiOrders">0</strong></div>
+  </section>
+
+  <section class="charts">
+    <div class="chart-box"><h3>Sales by Region</h3><canvas id="regionChart"></canvas></div>
+    <div class="chart-box"><h3>Sales by Category</h3><canvas id="categoryChart"></canvas></div>
+    <div class="chart-box"><h3>Profit by Month</h3><canvas id="monthChart"></canvas></div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
